@@ -1,0 +1,466 @@
+/* 1. Reset Universal & Box Model */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+img, picture, video, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 2. Base Mobile-First e Herança Tipográfica */
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #334155;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+/* 3. Cabeçalho e Navegação (Flexbox) */
+header {
+    background-color: #0f172a;
+    color: #ffffff;
+    padding: 1rem 0;
+    border-bottom: 4px solid #2563eb;
+}
+
+.header-flex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.logo-link span {
+    color: #38bdf8;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+nav ul li a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    display: block;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav ul li a:hover {
+    background-color: #1e293b;
+    color: #ffffff;
+}
+
+nav ul li a.ativo {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+/* 4. Conteúdo Principal */
+main {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Banner de Destaque (Home) */
+.banner-destaque {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 2.25rem 1.75rem;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
+}
+
+.banner-destaque .tag-destaque {
+    display: inline-block;
+    background-color: #38bdf8;
+    color: #0f172a;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.banner-destaque h1 {
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.banner-destaque p {
+    font-size: 1.05rem;
+    color: #e2e8f0;
+    max-width: 680px;
+    margin-bottom: 1.5rem;
+}
+
+.banner-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+}
+
+/* Botões Padrão */
+.btn-primario,
+.btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 0.75rem 1.35rem;
+    border-radius: 8px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.btn-primario {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secundario {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-secundario:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+
+/* 5. Vitrine de Eventos (CSS Grid Auto-Responsivo + Flexbox nos Cards) */
+.titulo-secao {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    color: #0f172a;
+    margin-bottom: 0.4rem;
+}
+
+.subtitulo-secao {
+    color: #475569;
+    margin-bottom: 1.75rem;
+}
+
+.vitrine-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.card-evento {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.card-evento img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+.card-corpo {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-categoria {
+    align-self: flex-start;
+    background-color: #e0f2fe;
+    color: #0369a1;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 4px;
+    margin-bottom: 0.65rem;
+}
+
+.card-corpo h3 {
+    font-size: 1.2rem;
+    color: #0f172a;
+    margin-bottom: 0.65rem;
+}
+
+.card-meta {
+    list-style: none;
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.card-corpo .btn-primario {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* 6. Página de Detalhes (Layout em CSS Grid) */
+.detalhe-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+}
+
+.bloco-conteudo {
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 1.75rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.bloco-conteudo h1,
+.bloco-conteudo h2 {
+    color: #0f172a;
+    margin-bottom: 0.85rem;
+}
+
+.bloco-conteudo p {
+    margin-bottom: 1rem;
+    color: #475569;
+}
+
+.imagem-capa-detalhe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+}
+
+.lista-cronograma,
+.lista-regras {
+    padding-left: 1.4rem;
+    margin-bottom: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Tabela Semântica de Ingressos */
+.tabela-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.5rem;
+}
+
+thead {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+th, td {
+    padding: 0.85rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid #cbd5e1;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* Mídias Incorporadas (Iframes Responsivos) */
+.midia-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    margin-bottom: 1rem;
+}
+
+.midia-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* 7. Formulário de Inscrição */
+.form-portal fieldset {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    background-color: #f8fafc;
+}
+
+.form-portal legend {
+    font-weight: 700;
+    color: #0f172a;
+    padding: 0 0.6rem;
+    font-size: 1.1rem;
+}
+
+.campo-grupo {
+    margin-bottom: 1.15rem;
+}
+
+.campo-grupo > label {
+    display: block;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 0.4rem;
+}
+
+.campo-grupo input[type="text"],
+.campo-grupo input[type="email"],
+.campo-grupo input[type="number"],
+.campo-grupo input[type="date"],
+.campo-grupo input[type="file"],
+.campo-grupo select,
+.campo-grupo textarea {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #ffffff;
+}
+
+.campo-grupo input:focus,
+.campo-grupo select:focus,
+.campo-grupo textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.opcoes-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    margin-top: 0.35rem;
+}
+
+.opcao-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* 8. Acordeão FAQ & Links Externos (Sobre) */
+.faq-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.faq-lista details {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+}
+
+.faq-lista summary {
+    font-weight: 700;
+    color: #0f172a;
+    cursor: pointer;
+}
+
+.faq-lista details p {
+    margin-top: 0.75rem;
+    margin-bottom: 0;
+}
+
+.redes-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+/* 9. Rodapé Institucional */
+footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding: 2rem 0;
+    font-size: 0.9rem;
+    border-top: 3px solid #1e293b;
+}
+
+.footer-flex {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: center;
+}
+
+/* 10. Breakpoints Mobile-First (Tablet / Desktop >= 768px) */
+@media (min-width: 768px) {
+    .header-flex {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .detalhe-grid {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+
+    .footer-flex {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
+}
